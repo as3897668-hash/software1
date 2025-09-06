@@ -1,0 +1,226 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Servicios Móvil - Nuestra Empresa</title>
+  <style>
+    body {
+      font-family: 'Verdana', Geneva, Tahoma, sans-serif;
+      background: url('https://togrowagencia.com/wp-content/uploads/2024/07/desarrollo-software.webp') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      color: #222;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: rgba(0, 150, 136, 0.9);
+      color: white;
+      padding: 1.2em 2em;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 0.6em;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2em auto;
+      padding: 1em;
+      background-color: rgba(255, 255, 255, 0.92);
+      border-radius: 10px;
+    }
+
+    h1 {
+      margin-bottom: 0.5em;
+    }
+
+    .servicios-lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5em;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 150, 136, 0.2);
+      padding: 1.5em;
+      transition: box-shadow 0.3s ease, transform 0.25s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 10px 30px rgba(0, 150, 136, 0.35);
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      position: relative;
+      padding-left: 35px;
+      font-size: 1.2rem;
+      margin-bottom: 0.8em;
+    }
+
+    .card h3::before {
+      content: '📱';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 1.5rem;
+    }
+
+    .card:nth-child(1) h3::before { content: '📱'; }
+    .card:nth-child(2) h3::before { content: '🎨'; }
+    .card:nth-child(3) h3::before { content: '🔗'; }
+    .card:nth-child(4) h3::before { content: '🛠️'; }
+
+    .plataformas {
+      max-width: 900px;
+      margin: 3em auto 1em;
+      padding: 0 1em;
+      text-align: center;
+    }
+
+    .plataformas-lista {
+      display: flex;
+      justify-content: center;
+      gap: 3em;
+      flex-wrap: wrap;
+      margin-top: 1em;
+    }
+
+    .plataforma {
+      background: #e0f2f1;
+      border-radius: 12px;
+      padding: 1.5em 2em;
+      flex: 1 1 250px;
+      box-shadow: 0 5px 15px rgba(0, 150, 136, 0.15);
+      transition: box-shadow 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .plataforma:hover {
+      box-shadow: 0 8px 25px rgba(0, 150, 136, 0.35);
+    }
+
+    .plataforma .icono {
+      font-size: 3rem;
+      margin-bottom: 0.5em;
+    }
+
+    .plataforma h3 {
+      margin-bottom: 0.5em;
+      color: #00796b;
+    }
+
+    .plataforma p {
+      font-size: 0.95rem;
+      color: #004d40;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3em;
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    /* MEDIA QUERY PARA MÓVILES */
+    @media (max-width: 480px) {
+      body {
+        font-size: 14px;
+      }
+
+      header h1 {
+        font-size: 1.5rem;
+      }
+
+      nav a {
+        display: block;
+        margin: 0.5em 0;
+      }
+
+      .servicios-lista {
+        grid-template-columns: 1fr;
+        gap: 1em;
+      }
+
+      .card {
+        padding: 1em;
+      }
+
+      .plataformas-lista {
+        flex-direction: column;
+        gap: 1.5em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Servicios para Dispositivos Móviles</h1>
+    <nav>
+      <a href="index.html">Inicio</a> |
+      <a href="servicios-web.html">Servicios Web</a> |
+      <a href="servicios-consultoria.html">Consultoría</a> |
+      <a href="servicios-movil.html">Móvil</a> |
+      <a href="nosotros.html">Nosotros</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Soluciones móviles a medida</h2>
+    <div class="servicios-lista">
+      <div class="card">
+        <h3>Apps iOS y Android</h3>
+        <p>Desarrollo de aplicaciones nativas y multiplataforma para todos los dispositivos.</p>
+      </div>
+      <div class="card">
+        <h3>UX/UI Móvil</h3>
+        <p>Diseño de experiencias intuitivas y atractivas para usuarios móviles.</p>
+      </div>
+      <div class="card">
+        <h3>Integración Backend</h3>
+        <p>Conexión segura y eficiente con servidores y bases de datos.</p>
+      </div>
+      <div class="card">
+        <h3>Mantenimiento y Soporte</h3>
+        <p>Actualizaciones, mejoras y soporte continuo para tus aplicaciones móviles.</p>
+      </div>
+    </div>
+
+    <section class="plataformas">
+      <h2>Plataformas soportadas</h2>
+      <div class="plataformas-lista">
+        <a href="https://www.apple.com/la/app-store/" target="_blank" class="plataforma ios">
+          <div class="icono">🍎</div>
+          <h3>iOS</h3>
+          <p>Desarrollamos aplicaciones para iPhone y iPad, optimizadas para la experiencia Apple.</p>
+        </a>
+        <a href="https://play.google.com/store" target="_blank" class="plataforma android">
+          <div class="icono">🤖</div>
+          <h3>Android</h3>
+          <p>Aplicaciones robustas y versátiles para todo tipo de dispositivos Android.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Nuestra Empresa. Plataformas reconocidas.
+  </footer>
+</body>
+</html>

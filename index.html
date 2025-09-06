@@ -1,0 +1,590 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+  <meta charset="UTF-8" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
+  <title>Desarrollo de software</title> 
+  <link rel="stylesheet" href="estilos.css" /> 
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet"> 
+</head> 
+<body> 
+
+  <!-- Logotipo --> 
+  <header> 
+    <img src="https://static.vecteezy.com/system/resources/previews/012/793/366/non_2x/sf-initial-letter-gold-calligraphic-feminine-floral-hand-drawn-heraldic-monogram-antique-vintage-style-luxury-logo-design-premium-vector.jpg" alt="Logotipo SF" id="logo" style="height:70px;"> 
+    <h1>SEVILLASOFT</h1> 
+  </header> 
+
+
+  
+  
+  <nav> 
+    <ul class="menu"> 
+      <li><a href="index.html">Inicio</a></li> 
+      <li> 
+        <a href="#">Servicios</a> 
+        <ul class="submenu"> 
+          <li><a href="servicios-web.html">Web</a></li> 
+          <li><a href="servicios-consultoria.html">Consultoría</a></li> 
+          <li><a href="servicios-movil.html">Móvil</a></li> 
+        </ul> 
+      </li> 
+      <li><a href="nosotros.html">Nosotros</a></li> 
+      <li><a href="https://microsoft.com" target="_blank" rel="noopener noreferrer">Microsoft</a></li> 
+    </ul> 
+  </nav> 
+
+  <!-- BUSCADOR -->
+<section style="text-align:center; margin: 2em 0;">
+  <input type="text" id="buscador" placeholder="Buscar en la página..." style="padding:0.5em; width:60%; max-width:300px;" />
+  <button id="btn-buscar" style="padding:0.5em 1em;">🔍 Buscar</button>
+</section>
+
+
+
+</body> 
+
+
+
+</html>
+<!-- Tipografía -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet" />
+
+<!-- Contenedor de texto de bienvenida con letras blancas y halo iluminado amarillo -->
+<div id="bienvenida-dinamica" style="
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 11px; /* letra más pequeña */
+  color: #e9e9df;
+  background: linear-gradient(135deg, #1c1c1c, #3a3a3a);
+  text-align: center;
+  margin: 2em auto;
+  box-shadow: 0 0 15px 3px rgba(247, 229, 111, 0.3);
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.5px;
+  user-select: none;
+">
+  <span id="texto-dinamico"></span>
+
+  <!-- Brillo sutil animado -->
+  <div style="
+    position: absolute;
+    top: -20%;
+    left: -20%;
+    width: 140%;
+    height: 140%;
+    background: radial-gradient(circle, rgba(247, 229, 111, 0.3), transparent 70%);
+    filter: blur(25px);
+    animation: glowYellow 3.5s ease-in-out infinite alternate;
+    z-index: -1;
+    border-radius: 20px;
+  "></div>
+</div>
+
+
+<!-- Animación del texto dinámico -->
+<script>
+  const frases = [
+    "Bienvenido a SevillaSoft",
+    "Tu solución en desarrollo de software",
+    "Innovación y tecnología a tu alcance"
+  ];
+
+  const texto = document.getElementById("texto-dinamico");
+  let i = 0; // índice de frase actual
+  let j = 0; // índice de letra actual
+  let isDeleting = false;
+
+  function escribir() {
+    const fraseActual = frases[i];
+    if (!isDeleting) {
+      texto.textContent = fraseActual.substring(0, j + 1);
+      j++;
+      if (j === fraseActual.length) {
+        isDeleting = true;
+        setTimeout(escribir, 1500); // espera antes de borrar
+        return;
+      }
+    } else {
+      texto.textContent = fraseActual.substring(0, j - 1);
+      j--;
+      if (j === 0) {
+        isDeleting = false;
+        i = (i + 1) % frases.length;
+      }
+    }
+    setTimeout(escribir, isDeleting ? 30 : 45);
+  }
+
+  setTimeout(escribir, 800);
+</script>
+
+<!-- Efecto de brillo amarillo animado -->
+<style>
+  @keyframes glowYellow {
+    0% {
+      transform: translate(0, 0);
+      opacity: 0.5;
+    }
+    100% {
+      transform: translate(15px, 15px);
+      opacity: 1;
+    }
+  }
+</style>
+<style>
+  section h2 {
+    font-size: 40px; /* Título más grande */
+  }
+
+  section p {
+    font-size: 22px; /* Párrafo más grande */
+  }
+</style>
+<section>
+  <h2>¿QUE ES EL DESARROLLO DEL SOFWARE?</h2>
+  <p>
+    El desarrollo de software es el proceso de crear, diseñar, implementar y mantener aplicaciones, sistemas o programas informáticos. 
+    Este proceso involucra una combinación de lógica, programación, análisis de requisitos, pruebas, documentación y mantenimiento.
+  </p>
+</section>
+
+
+
+<section id="clasificacion-cards">
+  <h3>Clasificación del desarrollo de software</h3>
+  <div class="cards-container">
+    <div class="card" style="background-image: url('https://blogs.uoc.edu/informatica/wp-content/uploads/sites/153/2023/10/collage-fondo-programacion-768x513.jpg');">
+      <div class="card-overlay">
+        <h4>Desarrollo Web</h4>
+        <p>Aplicaciones accesibles desde cualquier navegador.</p>
+      </div>
+    </div>
+    <div class="card" style="background-image:url('https://www.bbvaapimarket.com/wp-content/uploads/2016/11/5herramientas_0.png');">
+      <div class="card-overlay">
+        <h4>Desarrollo Móvil</h4>
+        <p>Aplicaciones diseñadas para teléfonos y tablets.</p>
+      </div>
+    </div>
+    <div class="card" style="background-image: url('https://www.creaxid.com.mx/blog/wp-content/uploads/2021/03/software-web-escritorio.png');">
+      <div class="card-overlay">
+        <h4>Escritorio</h4>
+        <p>Software instalado directamente en PC.</p>
+      </div>
+    </div>
+    <div class="card" style="background-image: url('https://electronicaonline.net/wp-content/uploads/2023/06/Sistemas-Embebidos.webp');">
+      <div class="card-overlay">
+        <h4>Embebido</h4>
+        <p>Integrado en dispositivos físicos como autos o electrodomésticos.</p>
+      </div>
+    </div>
+    <div class="card" style="background-image: url('https://fixner.com/wp-content/uploads/2014/06/Software-en-la-nube.jpg');">
+      <div class="card-overlay">
+        <h4>Software en la Nube</h4>
+        <p>Accesible desde cualquier lugar, ejecutado remotamente.</p>
+      </div>
+    </div>
+    <div class="card" style="background-image: url('https://notipress.mx/img/content/15062.webp');">
+      <div class="card-overlay">
+        <h4>Software con IA</h4>
+        <p>Utiliza inteligencia artificial para automatizar tareas.</p>
+      </div>
+    </div>
+    <div class="card" style="background-image: url('https://www.powerdata.es/hubfs/Destacada%20Cabecera%20pwd%20-%20Por%20qu%C3%A9%20la%20seguridad%20de%20datos%20es%20fundamental%20en%20la%20gesti%C3%B3n%20de%20datos.jpg');">
+      <div class="card-overlay">
+        <h4>Seguridad</h4>
+        <p>Soluciones centradas en proteger información y sistemas.</p>
+      </div>
+    </div>
+    <div class="card" style="background-image: url('https://institutoautor.org/wp-content/uploads/2024/08/Nueva-web-17-1024x561.png');">
+      <div class="card-overlay">
+        <h4>Juegos</h4>
+        <p>Desarrollo de software para entretenimiento y videojuegos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<h4></h4>
+<p></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="etapas-flujo-cuadro">
+  <h2>Etapas del Desarrollo de Software</h2>
+  <div class="etapas-grid">
+    <div class="etapa" onclick="window.location.href='etapa1.html'">1. Recolección de Requerimientos</div>
+    <div class="etapa" onclick="window.location.href='etapa2.html'">2. Análisis y Diseño</div>
+    <div class="etapa" onclick="window.location.href='etapa3.html'">3. Codificación</div>
+    <div class="etapa" onclick="window.location.href='etapa4.html'">4. Pruebas</div>
+  </div>
+</section>
+
+
+<section>
+  <h2>Proyectos Realizados</h2>
+  <form id="form-proyecto" style="margin-bottom:1em;">
+    <input type="text" id="nombreProyecto" placeholder="Proyecto" required>
+    <input type="text" id="clienteProyecto" placeholder="Cliente" required>
+    <input type="number" id="anioProyecto" placeholder="Año" required min="2000" max="2099">
+    <button type="submit">Agregar</button>
+  </form>
+
+  <table id="tabla-proyectos">
+    <thead>
+      <tr>
+        <th>Proyecto</th>
+        <th>Cliente</th>
+        <th>Año</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<script>
+  const form = document.getElementById('form-proyecto');
+  const tablaBody = document.querySelector('#tabla-proyectos tbody');
+
+  // Función para cargar proyectos desde localStorage
+  function cargarProyectos() {
+    const proyectos = JSON.parse(localStorage.getItem('proyectos')) || [];
+    tablaBody.innerHTML = ''; // limpiar antes de pintar
+
+    proyectos.forEach((p, index) => {
+      const fila = document.createElement('tr');
+      fila.innerHTML = `
+        <td>${p.nombre}</td>
+        <td>${p.cliente}</td>
+        <td>${p.anio}</td>
+        <td><button onclick="eliminarFila(${index})">Eliminar</button></td>
+      `;
+      tablaBody.appendChild(fila);
+    });
+  }
+
+  // Función para agregar un nuevo proyecto
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const nombre = document.getElementById('nombreProyecto').value;
+    const cliente = document.getElementById('clienteProyecto').value;
+    const anio = document.getElementById('anioProyecto').value;
+
+    const nuevoProyecto = { nombre, cliente, anio };
+
+    const proyectos = JSON.parse(localStorage.getItem('proyectos')) || [];
+    proyectos.push(nuevoProyecto);
+    localStorage.setItem('proyectos', JSON.stringify(proyectos));
+
+    form.reset();
+    cargarProyectos();
+  });
+
+  // Función para eliminar una fila
+  function eliminarFila(index) {
+    const proyectos = JSON.parse(localStorage.getItem('proyectos')) || [];
+    proyectos.splice(index, 1); // eliminar 1 elemento desde el índice
+    localStorage.setItem('proyectos', JSON.stringify(proyectos));
+    cargarProyectos();
+  }
+
+  // Cargar al iniciar
+  window.addEventListener('load', cargarProyectos);
+</script>
+
+<section class="servicios-empresa">
+  <h2>¿Qué ofrecemos?</h2>
+  <div class="servicios-grid">
+    <div class="servicio-card">Desarrollo de Software</div>
+    <div class="servicio-card">Mantenimiento Técnico</div>
+    <div class="servicio-card">Aplicaciones Móviles</div>
+    <div class="servicio-card">Páginas Web</div>
+    <div class="servicio-card">Automatización de Procesos</div>
+    <div class="servicio-card">Soporte y Asistencia</div>
+  </div>
+</section>
+
+<section>
+  <h2>Ubicación</h2>
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019332954252!2d-122.41941508468144!3d37.77492977975898!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c27e4bf49%3A0x984f1400fba68f44!2sSan Francisco, CA!5e0!3m2!1ses!2sus!4v1688912345678!5m2!1ses!2sus" 
+    width="600" 
+    height="450" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</section>
+
+<section>
+  <h2>Encuesta</h2>
+  <form id="encuesta-form">
+    <p>1. ¿Qué te pareció la navegación del sitio?</p>
+    <input type="radio" name="preg1" value="buena"> Buena<br>
+    <input type="radio" name="preg1" value="regular"> Regular<br>
+    <input type="radio" name="preg1" value="mala"> Mala<br><br>
+
+    <p>2. ¿El contenido fue claro?</p>
+    <input type="radio" name="preg2" value="sí"> Sí<br>
+    <input type="radio" name="preg2" value="no"> No<br><br>
+
+    <p>3. ¿Te gustaría que agreguemos más ejemplos prácticos?</p>
+    <input type="radio" name="preg3" value="sí"> Sí<br>
+    <input type="radio" name="preg3" value="no"> No<br><br>
+
+    <p>4. ¿La información te fue útil?</p>
+    <input type="radio" name="preg4" value="sí"> Sí<br>
+    <input type="radio" name="preg4" value="no"> No<br><br>
+
+    <p>5. ¿Recomendarás este sitio a otras personas?</p>
+    <input type="radio" name="preg5" value="sí"> Sí<br>
+    <input type="radio" name="preg5" value="no"> No<br><br>
+
+    <button type="submit">Enviar</button>
+  </form>
+</section>
+<section>
+  <h2>Valóranos</h2>
+  <div id="estrellas">
+    <span class="estrella" data-valor="1">⭐</span>
+    <span class="estrella" data-valor="2">⭐</span>
+    <span class="estrella" data-valor="3">⭐</span>
+    <span class="estrella" data-valor="4">⭐</span>
+    <span class="estrella" data-valor="5">⭐</span>
+  </div>
+  <p id="valoracion-texto"></p>
+</section>
+
+<style>
+  #estrellas {
+    font-size: 2em;
+    color: gray;
+    cursor: pointer;
+  }
+  .estrella.activa {
+    color: gold;
+  }
+</style>
+
+<script>
+  const estrellas = document.querySelectorAll(".estrella");
+  const resultado = document.getElementById("valoracion-texto");
+
+  estrellas.forEach((estrella) => {
+    estrella.addEventListener("click", () => {
+      const valor = parseInt(estrella.getAttribute("data-valor"));
+      estrellas.forEach((e, i) => {
+        e.classList.toggle("activa", i < valor);
+      });
+      resultado.textContent = `Has valorado con ${valor} estrella${valor > 1 ? 's' : ''}.`;
+    });
+  });
+</script>
+<!-- Botón Ir Arriba -->
+<button onclick="scrollToTop()" id="btnArriba" title="Volver arriba">
+  ↑
+</button>
+
+<style>
+  /* Estilo del botón */
+  #btnArriba {
+    display: none; /* Oculto al inicio */
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99;
+    font-size: 24px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 15px 20px;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s;
+  }
+
+  #btnArriba:hover {
+    background-color: #0056b3;
+  }
+</style>
+
+<script>
+  // Mostrar el botón al hacer scroll
+  window.onscroll = function () {
+    const btn = document.getElementById("btnArriba");
+    if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+      btn.style.display = "block";
+    } else {
+      btn.style.display = "none";
+    }
+  };
+
+  // Función para volver arriba con desplazamiento suave
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+</script>
+
+<!-- 🔍 Buscador automático con resaltado -->
+<section style="text-align:center; margin: 2em 0;">
+  <input 
+    type="text" 
+    id="buscador" 
+    placeholder="Buscar en la página..." 
+    style="padding:0.5em; width:60%; max-width:300px;" />
+</section>
+
+<style>
+  mark {
+    background-color: yellow;
+    color: black;
+    font-weight: bold;
+  }
+</style>
+
+<script>
+  // 🔎 Función de búsqueda
+  function buscar() {
+    const query = document.getElementById("buscador").value.trim().toLowerCase();
+    const container = document.body;
+
+    if (!query) {
+      removeHighlights(container);
+      return;
+    }
+
+    removeHighlights(container);
+    highlightText(container, query);
+
+    const firstMark = container.querySelector("mark");
+    if (firstMark) {
+      firstMark.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      console.log("No se encontró:", query);
+    }
+  }
+
+  // ✨ Resaltar texto
+  function highlightText(container, search) {
+    const regex = new RegExp(search, "gi");
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentNode;
+      if (
+        ["SCRIPT", "STYLE", "NOSCRIPT", "INPUT", "BUTTON", "TEXTAREA", "IFRAME"].includes(
+          parent.tagName
+        )
+      )
+        continue;
+      const text = node.textContent;
+      if (!regex.test(text)) continue;
+
+      const frag = document.createDocumentFragment();
+      let lastIndex = 0;
+      text.replace(regex, (match, offset) => {
+        frag.appendChild(document.createTextNode(text.slice(lastIndex, offset)));
+        const mark = document.createElement("mark");
+        mark.textContent = match;
+        frag.appendChild(mark);
+        lastIndex = offset + match.length;
+      });
+      frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+      parent.replaceChild(frag, node);
+    }
+  }
+
+  // ❌ Quitar resaltado
+  function removeHighlights(container) {
+    const marks = container.querySelectorAll("mark");
+    marks.forEach((mark) => mark.replaceWith(document.createTextNode(mark.textContent)));
+  }
+
+  // ⏳ Activar búsqueda automáticamente mientras escribes
+  let timer;
+  document.getElementById("buscador").addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(buscar, 300);
+  });
+</script>
+<style>
+  body {
+    background-image: url('https://i.pinimg.com/1200x/ea/32/2c/ea322c16dd7ec717afc5eb00a36e4de2.jpg'); /* Cambia esta URL */
+    background-size: cover;       /* Ajusta la imagen al tamaño de la pantalla */
+    background-position: center;  /* Centra la imagen */
+    background-repeat: no-repeat; /* No se repite */
+    background-attachment: fixed; /* Se queda fija al hacer scroll */
+  }
+</style>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Aviso de Cookies</title>
+  <style>
+    #avisoCookies {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: #333;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      font-family: Arial, sans-serif;
+    }
+    #avisoCookies button {
+      margin-left: 10px;
+      padding: 6px 12px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #avisoCookies button:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="avisoCookies">
+    🍪 ¿Aceptas las cookies?
+    <button onclick="aceptarCookies()">Aceptar</button>
+  </div>
+
+  <script>
+    function aceptarCookies() {
+      document.getElementById("avisoCookies").style.display = "none";
+      document.cookie = "aceptado=true; max-age=" + 60*60*24*30; // 30 días
+    }
+
+    // Si ya aceptó, no mostrar el aviso
+    if (document.cookie.includes("aceptado=true")) {
+      document.getElementById("avisoCookies").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
+</body>
+</html>
+  <h2> Ana Ruth Sevilla</h2>
+ 
+
+</body>
+</html>       

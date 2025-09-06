@@ -1,0 +1,289 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Servicios Web - Nuestra Empresa</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://www.zitelia.es/wp-content/uploads/2024/01/desarrollo-software-a-medida-scaled.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: rgba(10, 116, 218, 0.85);
+      color: white;
+      padding: 1em;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 1em 0 0 0;
+      display: flex;
+      justify-content: center;
+      gap: 1em;
+      flex-wrap: wrap;
+    }
+
+    nav li {
+      position: relative;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      padding: 0.5em 0;
+      list-style: none;
+      margin: 0;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      min-width: 160px;
+      z-index: 10;
+    }
+
+    nav li ul li a {
+      color: #0a74da;
+      display: block;
+      padding: 0.5em 1em;
+    }
+
+    nav li:hover ul {
+      display: block;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2em auto;
+      padding: 1em;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 1em 0;
+    }
+
+    .galeria img {
+      width: 250px;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    /* Contenedor responsivo para iframe de video 16:9 */
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 ratio */
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px; /* opcional */
+      margin-top: 1em;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Tablas con fondo semitransparente */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2em 0;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 0.75em;
+      border-bottom: 1px solid #ccc;
+      text-align: left;
+    }
+
+    th {
+      background-color: #0a74da;
+      color: white;
+    }
+
+    button.enviar {
+      display: block;
+      width: 100%;
+      padding: 1em;
+      background-color: #25D366;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 1em;
+    }
+
+    button.enviar:hover {
+      background-color: #1ebc59;
+    }
+
+    footer {
+      text-align: center;
+      margin: 3em 0 1em 0;
+      font-size: 0.9em;
+      color: #666;
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav li ul {
+        left: auto;
+        right: auto;
+      }
+
+      .galeria {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Servicios Web</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li>
+        <a href="#">Servicios Web ▼</a>
+        <ul>
+          <li><a href="#diseno">Diseño Web</a></li>
+          <!-- Tienda Online eliminada del menú -->
+          <li><a href="#mantenimiento">Mantenimiento</a></li>
+        </ul>
+      </li>
+      <li><a href="servicios-consultoria.html">Consultoría</a></li>
+      <li><a href="servicios-movil.html">Móvil</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <h2>Lo que ofrecemos en desarrollo web</h2>
+
+  <!-- Diseño Web -->
+  <section id="diseno">
+    <h3>Diseño Web</h3>
+    <p>Algunos de nuestros diseños recientes:</p>
+    <div class="galeria">
+      <img src="https://www.3dnatives.com/es/wp-content/uploads/sites/4/CADSoftware_Cover.jpg" alt="Diseño 1" />
+      <img src="https://www.zonamovilidad.es/fotos/editor/33245/1690469325_cad-4.jpg" alt="Diseño 2" />
+      <img src="https://www.softwaredoit.es/images/final--2023_03_17_03_23_02.jpg" alt="Diseño 3" />
+    </div>
+  </section>
+
+  <!-- Mantenimiento -->
+  <section id="mantenimiento">
+    <h3>Mantenimiento</h3>
+    <p>Revisa cómo cuidamos y actualizamos tu sitio:</p>
+    <div class="video-container">
+      <iframe 
+        src="https://www.youtube.com/embed/1o02-U-_bL4?start=3" 
+        title="Video de mantenimiento" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <!-- Cotización -->
+  <h2>Solicita tu Cotización</h2>
+  <form id="cotizacion-form">
+    <table>
+      <thead>
+        <tr>
+          <th>Seleccionar</th>
+          <th>Servicio</th>
+          <th>Precio Estimado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input type="checkbox" name="servicio" value="Diseño de sitio web básico - $300 USD" /></td>
+          <td>Diseño de sitio web básico</td>
+          <td>$300 USD</td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="servicio" value="Tienda en línea - $700 USD" /></td>
+          <td>Tienda en línea</td>
+          <td>$700 USD</td>
+        </tr>
+        <tr>
+          <td><input type="checkbox" name="servicio" value="Optimización SEO - $150 USD" /></td>
+          <td>Optimización SEO</td>
+          <td>$150 USD</td>
+        </tr>
+      </tbody>
+    </table>
+    <button type="button" class="enviar" onclick="enviarWhatsApp()">Enviar Cotización por WhatsApp</button>
+  </form>
+
+</main>
+
+<footer>
+  &copy; 2025 Nuestra Empresa. Todos los derechos reservados.
+</footer>
+
+<script>
+  function enviarWhatsApp() {
+    const checkboxes = document.querySelectorAll('input[name="servicio"]:checked');
+    if (checkboxes.length === 0) {
+      alert("Selecciona al menos un servicio.");
+      return;
+    }
+
+    let mensaje = "Hola, estoy interesado en los siguientes servicios:\n\n";
+    checkboxes.forEach(cb => {
+      mensaje += "✅ " + cb.value + "\n";
+    });
+
+    const telefono = "50494725310"; // Tu número de WhatsApp
+    const url = `https://wa.me/${50494725310}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
